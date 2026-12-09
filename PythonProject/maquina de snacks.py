@@ -116,10 +116,10 @@ def comprar_snacks():
                 print(f'Error: {type(e).__name__}')
                 print("Entrada inválida. Por favor, ingrese 's' para sí o 'n' para no.")
                 continue
-    # Imprimo el Carrito de compras
 
+    # Imprimo el Carrito de compras
     for snack in carrito_agrego_snacks:
-        print(f"Snack comprado: {snack['nombre']} - Precio: ${snack['precio']:.2f}")
+        print(f"Snack comprado: {snack['tipo']}--{snack['nombre']} - Precio: ${snack['precio']:.2f}")
 
 
 def mostrar_ticket():
