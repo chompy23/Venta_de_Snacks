@@ -3,51 +3,68 @@
 opciones = False
 carrito_agrego_snacks = []
 lista_snacks = []
-
+dato = []
 class  Error_de_id(Exception):
     pass
 class Error_precio(Exception):
     pass
 class Error_entrada_invalida(Exception):
     pass
+class Error_id_repetido(Exception):
+    pass
 
 def agrego_snack():
-    dato = []
+
     carga = 's'
     snack_datos = ['snack_id', 'nombre', 'tipo', 'precio']
+    dato = []
     while carga == 's':
-        while  True:
+        # Solicitar y validar el id del snack
+        while True:
             try:
-                snack_id = input('Ingrese el id del snack: ')
-                if not snack_id.isdigit():
+                snack_ids = input('Ingrese el id del snack: ')
+                if not snack_ids.isdigit(): # determinamos si son solo digitos el id del snack
                     raise Error_de_id
+
+                # Verificamos que no se repita el id del snack en la lista de snacks
+                if any(snack['snack_id'] == int(snack_ids) for snack in lista_snacks):
+                    raise Error_id_repetido
                 else:
-                    snack_id = int(snack_id)
+                    snack_id = int(snack_ids)
+                    dato.append(snack_id)
                     break
             except Error_de_id as e:
                 print(f'Error: {type(e).__name__}')
                 print(' Por favor, ingrese un valor válido para el id del snack.')
                 continue
+            except Error_id_repetido as e:
+                print(f'Error: {type(e).__name__}')
+                print('El id del snack ya existe. Por favor, ingrese un id diferente.')
+                continue
+
         nombre = input('Ingrese el nombre del snack: ')
+        dato.append(nombre)
         tipo = input('Ingrese el tipo de snack: ')
+        dato.append(tipo)
+
         while  True:
             try:
-                precio = input('Ingrese el precio del snack: ')
-                if not precio.isdigit():
+                costo = input('Ingrese el precio del snack: ')
+                if not costo.isdigit():
                     raise Error_precio
                 else:
-                    precio = float(precio)
+                    precio = float(costo)
+                    dato.append(precio)
                     break
             except Error_precio as e:
                 print(f'Error: {type(e).__name__}')
                 print('Por favor, ingrese un valor válido para el precio del snack.')
                 continue
-        dato.append(snack_id)
-        dato.append(nombre)
-        dato.append(tipo)
-        dato.append(precio)
+
+
         snack = dict(zip(snack_datos , dato))
         lista_snacks.append(snack)
+        dato[:] = []  # Limpiar la lista de datos para el próximo snack
         while True:
             try:
                 carga = input('Desea agregar otro snack? (s/n): ')
