@@ -106,6 +106,7 @@ def comprar_snacks():
 
 
 def mostrar_ticket():
+
     pass
 
 
