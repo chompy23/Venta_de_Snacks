@@ -82,7 +82,7 @@ def agrego_snack():
 
 def mostrar_snacks():
     for art in lista_snacks:
-        print(art)
+        print(f"Snack ID: {art['snack_id']} --Tipo de Snack :  {art['tipo']} --Nombre del Proveedor:  {art['nombre']} --Precio: ${art['precio']:.2f}")
 
 def comprar_snacks():
     mostrar_snacks()
@@ -94,7 +94,7 @@ def comprar_snacks():
             snack_id = input('Ingrese el id del snack que desea comprar: ')
             if not snack_id.isdigit():
                 raise Error_de_id
-            elif not re.fullmatch(r'[0-9]+', snack_ids):
+            elif not re.fullmatch(r'[0-9]+', snack_id):
                 raise Error_de_id()
             else:
                 snack_id = int(snack_id)
