@@ -1,17 +1,14 @@
 """Expendedora de snacks"""
 
+from errores import Error_de_id, Error_precio, Error_entrada_invalida, Error_id_repetido
+import re
+
 opciones = False
 carrito_agrego_snacks = []
 lista_snacks = []
 dato = []
-class  Error_de_id(Exception):
-    pass
-class Error_precio(Exception):
-    pass
-class Error_entrada_invalida(Exception):
-    pass
-class Error_id_repetido(Exception):
-    pass
+
+
 
 def agrego_snack():
 
@@ -22,9 +19,13 @@ def agrego_snack():
         # Solicitar y validar el id del snack
         while True:
             try:
+                #Validamos que el id del snack sea un número entero y no contenga caracteres especiales ni letras
                 snack_ids = input('Ingrese el id del snack: ')
                 if not snack_ids.isdigit(): # determinamos si son solo digitos el id del snack
                     raise Error_de_id
+                # Evitamos caracteres especiales y letras en el id del snack
+                elif not re.fullmatch(r'[0-9]+', snack_ids):
+                    raise Error_de_id()
 
                 # Verificamos que no se repita el id del snack en la lista de snacks
                 if any(snack['snack_id'] == int(snack_ids) for snack in lista_snacks):
@@ -50,7 +51,8 @@ def agrego_snack():
         while  True:
             try:
                 costo = input('Ingrese el precio del snack: ')
-                if not costo.isdigit():
+                #Verificamos la correcta entrada del precio del snack, evitando letras y caracteres especiales
+                if not re.fullmatch(r'[0-9^\.]+', costo):
                     raise Error_precio
                 else:
                     precio = float(costo)
@@ -85,13 +87,15 @@ def mostrar_snacks():
 def comprar_snacks():
     mostrar_snacks()
     # Implementamos la compra de snack
-    #globals()['carrito'] = []
+    globals()['carrito'] = []
     comprar = 's'
     while comprar == 's':
         try:
             snack_id = input('Ingrese el id del snack que desea comprar: ')
             if not snack_id.isdigit():
                 raise Error_de_id
+            elif not re.fullmatch(r'[0-9]+', snack_ids):
+                raise Error_de_id()
             else:
                 snack_id = int(snack_id)
                 snack_encontrado = next((snack for snack in lista_snacks if snack['snack_id'] == snack_id), None)
