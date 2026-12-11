@@ -9,7 +9,7 @@ opciones = False
 carrito_agrego_snacks = []
 lista_snacks = []
 dato = []
-db_snacks = pd.read_csv(r"D:\Users\sergi\PycharmProjects\PythonProject\db_snacks.csv.csv")
+db_snacks = pd.read_csv(r"D:\Users\sergi\PycharmProjects\PythonProject\db_snacks.csv")
 lista_snacks = db_snacks.to_dict('records')
 
 
