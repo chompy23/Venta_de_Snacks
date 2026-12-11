@@ -3,6 +3,7 @@
 from errores import Error_de_id, Error_precio, Error_entrada_invalida, Error_id_repetido
 import re
 
+
 opciones = False
 carrito_agrego_snacks = []
 lista_snacks = []
@@ -127,12 +128,21 @@ def comprar_snacks():
 
 
 def mostrar_ticket():
+    global total
+    total = 0.0
+    print(f"\n{'='*30}\nTICKET DE COMPRA\n{'='*30}")
+    print(f"\n{'='*30}\nVentas el Popular\n{'='*30}")
+    print(f"\n{'='*30}\nIVA INCLUIDO\n{'='*30}")
+    for item in carrito_agrego_snacks:
+        print(f"\n{' '*5}{item['tipo']} {' '*(50 - len(item['tipo']) - len(str(item['precio'])))} ${item['precio']:.2f}{' '*25}")
+        total += item['precio']
+    print(f"\n{' '*(56 - len(str(total)))} ${total:.2f}{' '*25}")
 
-    pass
+
 
 
 agrego_snack()
 comprar_snacks()
-#mostrar_snacks()
+mostrar_ticket()
 
 
