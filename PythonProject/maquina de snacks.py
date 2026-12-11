@@ -2,17 +2,18 @@
 
 from errores import Error_de_id, Error_precio, Error_entrada_invalida, Error_id_repetido
 import re
-
+import pandas as pd
+from pandas.core.interchange import column
 
 opciones = False
 carrito_agrego_snacks = []
 lista_snacks = []
 dato = []
-
+db_snacks = pd.read_csv(r"D:\Users\sergi\PycharmProjects\PythonProject\db_snacks.csv.csv")
+lista_snacks = db_snacks.to_dict('records')
 
 
 def agrego_snack():
-
     carga = 's'
     snack_datos = ['snack_id', 'nombre', 'tipo', 'precio']
     dato = []
@@ -72,7 +73,15 @@ def agrego_snack():
             try:
                 carga = input('Desea agregar otro snack? (s/n): ')
                 if carga.lower() in ['s', 'n']:
-                    break
+                    if carga.lower() == 'n':
+                       db_snacks = pd.DataFrame(lista_snacks)
+                       print(db_snacks.head())
+                       print(db_snacks.info())
+                       db_snacks.to_csv(r"D:\Users\sergi\PycharmProjects\PythonProject\db_snacks.csv.csv", index=False, encoding='utf-8', columns=snack_datos)
+
+                       break
+                    else:
+                        break
                 else:
                     raise Error_entrada_invalida
             except Error_entrada_invalida as e:
@@ -82,6 +91,7 @@ def agrego_snack():
 
 
 def mostrar_snacks():
+
     for art in lista_snacks:
         print(f"Snack ID: {art['snack_id']} --Tipo de Snack :  {art['tipo']} --Nombre del Proveedor:  {art['nombre']} --Precio: ${art['precio']:.2f}")
 
@@ -128,15 +138,15 @@ def comprar_snacks():
 
 
 def mostrar_ticket():
-    global total
+    global total , carrito_agrego_snacks
     total = 0.0
-    print(f"\n{'='*30}\nTICKET DE COMPRA\n{'='*30}")
-    print(f"\n{'='*30}\nVentas el Popular\n{'='*30}")
-    print(f"\n{'='*30}\nIVA INCLUIDO\n{'='*30}")
+    print(f"\n{'='*60}\nTICKET DE COMPRA\n")
+    print(f"Ventas el Popular\n")
+    print(f"IVA INCLUIDO\n{'='*60}")
     for item in carrito_agrego_snacks:
         print(f"\n{' '*5}{item['tipo']} {' '*(50 - len(item['tipo']) - len(str(item['precio'])))} ${item['precio']:.2f}{' '*25}")
         total += item['precio']
-    print(f"\nTOTAL {' '*(54 - len(str(total)))} ${total:.2f}{' '*25}")
+    print(f"\n{' '*5}TOTAL {' '*(45 - len(str(total)))} ${total:.2f}{' '*25}")
     carrito_agrego_snacks = []  # Limpiar el carrito después de mostrar el ticket, venta finalizada
 
 
