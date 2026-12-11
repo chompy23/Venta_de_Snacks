@@ -136,13 +136,31 @@ def mostrar_ticket():
     for item in carrito_agrego_snacks:
         print(f"\n{' '*5}{item['tipo']} {' '*(50 - len(item['tipo']) - len(str(item['precio'])))} ${item['precio']:.2f}{' '*25}")
         total += item['precio']
-    print(f"\n{' '*(56 - len(str(total)))} ${total:.2f}{' '*25}")
+    print(f"\nTOTAL {' '*(54 - len(str(total)))} ${total:.2f}{' '*25}")
+    carrito_agrego_snacks = []  # Limpiar el carrito después de mostrar el ticket, venta finalizada
 
 
+while True:
+    print("\nBienvenido a la Expendedora de Snacks")
+    print("1. Agregar snack")
+    print("2. Comprar snack")
+    print("3. Mostrar ticket")
+    print("4. Salir")
+
+    opcion = input("Seleccione una opción: ")
+
+    if opcion == '1':
+        agrego_snack()
+    elif opcion == '2':
+        comprar_snacks()
+    elif opcion == '3':
+        mostrar_ticket()
+    elif opcion == '4':
+        print("Gracias por usar la Expendedora de Snacks. ¡Hasta luego!")
+        break
+    else:
+        print("Opción inválida. Por favor, seleccione una opción válida.")
 
 
-agrego_snack()
-comprar_snacks()
-mostrar_ticket()
 
 
